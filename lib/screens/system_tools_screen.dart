@@ -223,7 +223,7 @@ class _SystemToolsScreenState extends State<SystemToolsScreen> with SingleTicker
                                           final id = r['.id'];
                                           if (id == null) return;
                                           await widget.api.sendCommand(['/system/script/run', '=.id=$id']);
-                                          if (!mounted) return;
+                                          if (!context.mounted) return;
                                           showAppSnack(context, 'تم تشغيل السكربت ${r['name']}');
                                         },
                                         child: const Text('Run'),
