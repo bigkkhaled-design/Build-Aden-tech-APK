@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/router_models.dart';
 import '../services/routeros_api.dart';
 import '../widgets/common_widgets.dart';
@@ -75,8 +75,10 @@ class _SystemToolsScreenState extends State<SystemToolsScreen> with SingleTicker
     final name = 'aden-${DateTime.now().millisecondsSinceEpoch}';
     try {
       await widget.api.sendCommand(['/system/backup/save', '=name=$name']);
+      if (!mounted) return;
       showAppSnack(context, 'تم حفظ النسخة الاحتياطية: $name.backup');
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }
@@ -100,8 +102,10 @@ class _SystemToolsScreenState extends State<SystemToolsScreen> with SingleTicker
     if (ok == true) {
       try {
         await widget.api.sendCommand(['/system/reboot']);
+        if (!mounted) return;
         showAppSnack(context, 'تم إرسال أمر إعادة التشغيل');
       } catch (e) {
+        if (!mounted) return;
         showAppSnack(context, e.toString(), isError: true);
       }
     }
@@ -219,6 +223,7 @@ class _SystemToolsScreenState extends State<SystemToolsScreen> with SingleTicker
                                           final id = r['.id'];
                                           if (id == null) return;
                                           await widget.api.sendCommand(['/system/script/run', '=.id=$id']);
+                                          if (!mounted) return;
                                           showAppSnack(context, 'تم تشغيل السكربت ${r['name']}');
                                         },
                                         child: const Text('Run'),

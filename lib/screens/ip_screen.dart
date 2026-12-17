@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/routeros_api.dart';
 import '../widgets/common_widgets.dart';
 
@@ -61,6 +61,7 @@ class _IpScreenState extends State<IpScreen> with SingleTickerProviderStateMixin
       ]);
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }
@@ -70,9 +71,11 @@ class _IpScreenState extends State<IpScreen> with SingleTickerProviderStateMixin
     if (id == null) return;
     try {
       await widget.api.sendCommand(['/ip/dhcp-server/lease/make-static', '=.id=$id']);
+      if (!mounted) return;
       showAppSnack(context, 'تم تحويل العنوان إلى Static');
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }

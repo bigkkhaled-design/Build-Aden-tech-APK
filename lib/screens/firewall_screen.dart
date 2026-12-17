@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/routeros_api.dart';
 import '../widgets/common_widgets.dart';
 
@@ -59,6 +59,7 @@ class _FirewallScreenState extends State<FirewallScreen> with SingleTickerProvid
       ]);
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/routeros_api.dart';
 import '../widgets/common_widgets.dart';
 
@@ -55,6 +55,7 @@ class _QueuesPppScreenState extends State<QueuesPppScreen> with SingleTickerProv
       await widget.api.sendCommand([disabled ? '/queue/simple/enable' : '/queue/simple/disable', '=.id=$id']);
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }
@@ -64,9 +65,11 @@ class _QueuesPppScreenState extends State<QueuesPppScreen> with SingleTickerProv
     if (id == null) return;
     try {
       await widget.api.sendCommand(['/ppp/active/remove', '=.id=$id']);
+      if (!mounted) return;
       showAppSnack(context, 'تم قطع اتصال PPPoE');
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }

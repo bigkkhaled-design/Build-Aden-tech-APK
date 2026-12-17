@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/routeros_api.dart';
 import '../widgets/common_widgets.dart';
 
@@ -52,9 +52,11 @@ class _HotspotScreenState extends State<HotspotScreen> with SingleTickerProvider
     if (id == null) return;
     try {
       await widget.api.sendCommand(['/ip/hotspot/active/remove', '=.id=$id']);
+      if (!mounted) return;
       showAppSnack(context, 'تم فصل المستخدم ${r['user'] ?? ''}');
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }
@@ -97,10 +99,12 @@ class _HotspotScreenState extends State<HotspotScreen> with SingleTickerProvider
       ];
       if (limitCtrl.text.trim().isNotEmpty) cmd.add('=limit-uptime=${limitCtrl.text.trim()}');
       await widget.api.sendCommand(cmd);
+      if (!mounted) return;
       showAppSnack(context, 'تمت إضافة المستخدم بنجاح');
       _tabs.animateTo(1);
       await _load();
     } catch (e) {
+      if (!mounted) return;
       showAppSnack(context, e.toString(), isError: true);
     }
   }
