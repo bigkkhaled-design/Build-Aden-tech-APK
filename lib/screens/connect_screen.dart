@@ -264,9 +264,9 @@ class _ConnectScreenState extends State<ConnectScreen> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: Colors.red.withOpacity(0.12),
+                          color: Colors.red.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.redAccent.withOpacity(0.4)),
+                          border: Border.all(color: Colors.redAccent.withValues(alpha: 0.4)),
                         ),
                         child: Text(_error!, style: const TextStyle(color: Colors.redAccent, fontSize: 12)),
                       ),
@@ -311,7 +311,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
                   child: ListTile(
                     onTap: () => _selectSaved(r),
                     leading: CircleAvatar(
-                      backgroundColor: const Color(0xFF0EA5E9).withOpacity(0.15),
+                      backgroundColor: const Color(0xFF0EA5E9).withValues(alpha: 0.15),
                       child: const Icon(Icons.router, color: Color(0xFF0EA5E9)),
                     ),
                     title: Text(r.note.isEmpty ? r.host : r.note, style: const TextStyle(fontWeight: FontWeight.w600)),

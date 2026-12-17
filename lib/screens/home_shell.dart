@@ -81,7 +81,7 @@ class _HomeShellState extends State<HomeShell> {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
-                color: const Color(0xFF0EA5E9).withOpacity(0.12),
+                color: const Color(0xFF0EA5E9).withValues(alpha: 0.12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -32,7 +32,7 @@ class _AdenTechAppState extends State<AdenTechApp> {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.light),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
@@ -48,7 +48,7 @@ class _AdenTechAppState extends State<AdenTechApp> {
           brightness: Brightness.dark,
           surface: const Color(0xFF161B22),
         ),
-        cardTheme: CardTheme(
+        cardTheme: CardThemeData(
           elevation: 0,
           color: const Color(0xFF161B22),
           shape: RoundedRectangleBorder(

@@ -139,7 +139,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           children: [
             Text(title, style: const TextStyle(fontSize: 12, color: Colors.grey)),
             Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            LinearProgressIndicator(value: progress.clamp(0.0, 1.0), minHeight: 5, borderRadius: BorderRadius.circular(6)),
+            LinearProgressIndicator(value: progress.clamp(0.0, 1.0).toDouble(), minHeight: 5, borderRadius: BorderRadius.circular(6)),
             if (sub.isNotEmpty) Text(sub, style: const TextStyle(fontSize: 10, color: Colors.grey), maxLines: 1, overflow: TextOverflow.ellipsis),
           ],
         ),
